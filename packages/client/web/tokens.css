@@ -1,0 +1,51 @@
+@import "@fontsource-variable/geist/index.css";
+:root {
+  --canvas: #f6f6fb;
+  --paper: white;
+  --ink: #201d38;
+  --muted: #686781;
+  --edge: #e6e5ef;
+  --brand: #6237cf;
+  --rail: #27164d;
+  --hover: #f6f3ff;
+  --type: "Geist Variable", system-ui, sans-serif;
+}
+.in_progress {
+  --tone: #5937bf;
+  --tint: #eee9ff;
+}
+.blocked {
+  --tone: #b2214a;
+  --tint: #ffe9ef;
+}
+.waiting {
+  --tone: #8a5206;
+  --tint: #fff2d5;
+}
+.closed {
+  --tone: #007450;
+  --tint: #dcf8ee;
+}
+.open {
+  --tone: #4e5f77;
+  --tint: #ecf0f6;
+}
+:root {
+  --brand: #2451bc;
+  --rail: #10254c;
+  --accent: #345fcd;
+  --ink: #132745;
+  --canvas: #f4f7fb;
+  --hover: color-mix(in srgb, var(--brand) 8%, var(--paper));
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #172337;
+  --canvas: #0c1627;
+  --ink: #eef4ff;
+  --edge: #354461;
+  --muted: #b5bfd1;
+  --brand: #9bbcff;
+  --rail: #080f20;
+  --accent: #375cc3;
+}

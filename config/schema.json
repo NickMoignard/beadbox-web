@@ -1,0 +1,549 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "application": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "name": {
+          "default": "Beadbox Web",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subtitle": {
+          "default": "Issue tracker",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "description": {
+          "default": "Shared issue tracking for Beads",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "logo": {
+          "type": "string",
+          "pattern": "^assets\\/[a-zA-Z0-9_-]+\\.(png|webp|jpg|svg)$"
+        },
+        "favicon": {
+          "type": "string",
+          "pattern": "^assets\\/[a-zA-Z0-9_-]+\\.(png|webp|jpg|svg)$"
+        },
+        "loading": {
+          "type": "string",
+          "pattern": "^assets\\/[a-zA-Z0-9_-]+\\.(png|webp|jpg|svg)$"
+        },
+        "empty": {
+          "type": "string",
+          "pattern": "^assets\\/[a-zA-Z0-9_-]+\\.(png|webp|jpg|svg)$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "theme": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "defaultMode": {
+          "default": "system",
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ]
+        },
+        "allowModeSwitch": {
+          "default": true,
+          "type": "boolean"
+        },
+        "light": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "foreground": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "border": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "muted": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "rail": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "dark": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "foreground": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "border": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "muted": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "rail": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "radius": {
+          "default": 14,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "density": {
+          "default": "regular",
+          "type": "string",
+          "enum": [
+            "compact",
+            "regular"
+          ]
+        },
+        "sidebar": {
+          "default": "gradient",
+          "type": "string",
+          "enum": [
+            "solid",
+            "gradient"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "typography": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string",
+          "pattern": "^[\\w ,.\"'-]{1,150}$"
+        },
+        "heading": {
+          "type": "string",
+          "pattern": "^[\\w ,.\"'-]{1,150}$"
+        },
+        "mono": {
+          "type": "string",
+          "pattern": "^[\\w ,.\"'-]{1,150}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "navigation": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "overview",
+          "issues",
+          "epics",
+          "timeline",
+          "dependencies",
+          "agents",
+          "waiting",
+          "activity"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "order": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "overview",
+              "issues",
+              "epics",
+              "timeline",
+              "dependencies",
+              "agents",
+              "waiting",
+              "activity"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "features": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "comments": {
+          "default": true,
+          "type": "boolean"
+        },
+        "activity": {
+          "default": true,
+          "type": "boolean"
+        },
+        "dependencies": {
+          "default": true,
+          "type": "boolean"
+        },
+        "agentDashboard": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "terminology": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "issue": {
+          "default": "Issue",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "agent": {
+          "default": "Agent",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "epic": {
+          "default": "Epic",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project": {
+          "default": "Project",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "default": [
+        "in_progress",
+        "blocked",
+        "waiting",
+        "closed"
+      ],
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "in_progress",
+          "closed",
+          "open",
+          "blocked",
+          "waiting"
+        ]
+      }
+    },
+    "widgets": {
+      "default": [
+        "work",
+        "activity",
+        "progress"
+      ],
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "work",
+          "activity",
+          "progress"
+        ]
+      }
+    },
+    "statuses": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "in_progress",
+          "closed",
+          "open",
+          "blocked",
+          "waiting"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "circle",
+              "alert",
+              "clock",
+              "check",
+              "dot"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "priorities": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "backlog"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "circle",
+              "alert",
+              "clock",
+              "check",
+              "dot"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "agents": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,80}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "avatar": {
+            "type": "string",
+            "pattern": "^assets\\/[a-zA-Z0-9_-]+\\.(png|webp|jpg|svg)$"
+          },
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "bot",
+              "code",
+              "review"
+            ]
+          }
+        },
+        "required": [
+          "displayName"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "phases": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,80}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "active",
+              "waiting",
+              "done",
+              "blocked"
+            ]
+          },
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          }
+        },
+        "required": [
+          "label",
+          "group"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "documentation": {
+          "type": "string",
+          "format": "uri"
+        },
+        "support": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sessions": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "refreshSeconds": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 300
+    },
+    "defaultFilters": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "in_progress",
+            "closed",
+            "open",
+            "blocked",
+            "waiting"
+          ]
+        },
+        "agent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version"
+  ],
+  "additionalProperties": false
+}

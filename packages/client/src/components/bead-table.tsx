@@ -1,5 +1,6 @@
 "use client"
 
+import { useBrowserTree } from "@/lib/browser-tree"
 import {
   Archive,
   Bot,
@@ -329,6 +330,7 @@ const BeadRowContent = memo(function BeadRowContent({
   selectedIds,
   onToggleSelect,
 }: RowContentProps) {
+  const browserTree = useBrowserTree()
   const { isMobile } = useViewport()
   const size = beadSize(bead)
   const [isArchiving, setIsArchiving] = useState(false)
@@ -341,7 +343,7 @@ const BeadRowContent = memo(function BeadRowContent({
   return (
     <>
       <div
-        draggable={!sourced}
+        draggable={!browserTree && !sourced}
         data-item-id={rowKey}
         data-project-id={source?.id}
         data-bead-id={source ? bead.id : undefined}
@@ -544,6 +546,16 @@ const BeadRowContent = memo(function BeadRowContent({
           )}
           <div className="min-w-0 flex-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span
+              role={browserTree ? "button" : undefined}
+              tabIndex={browserTree ? 0 : undefined}
+              onKeyDown={(event) => {
+                if (!browserTree) return
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  event.currentTarget.click()
+                }
+              }}
               data-bead-title=""
               title={bead.title}
               className="bead-title-text font-medium text-foreground/70"

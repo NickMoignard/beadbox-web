@@ -50,8 +50,10 @@ const LONG_CJK =
   "修复在窄列表面板和深层嵌套史诗中长中文标题无法换行且被状态和优先级标签挤压的问题"
 
 describe("title wrapping & readable width contract (beadbox-ekt)", () => {
-  test("index.css defines wrapping 3-line clamp with CJK/anywhere breaking and preserves 864px wide nowrap layout", () => {
-    const css = readFileSync(join(import.meta.dir, "..", "index.css"), "utf-8")
+  test("issue-layout.css defines wrapping 3-line clamp with CJK/anywhere breaking and preserves 864px wide nowrap layout", () => {
+    const entry = readFileSync(join(import.meta.dir, "..", "index.css"), "utf-8")
+    expect(entry).toContain('@import "./issue-layout.css"')
+    const css = readFileSync(join(import.meta.dir, "..", "issue-layout.css"), "utf-8")
     expect(css).toContain(".bead-title-text")
     expect(css).toMatch(/\.bead-title-text\s*\{[^}]*-webkit-line-clamp:\s*3/s)
     expect(css).toMatch(/\.bead-title-text\s*\{[^}]*white-space:\s*normal/s)

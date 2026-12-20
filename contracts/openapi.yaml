@@ -1,0 +1,109 @@
+openapi: 3.1.0
+info: {title: Beadbox Web, version: 0.1.0}
+paths:
+  /healthz:
+    get:
+      responses:
+        '200': {description: Process responding}
+  /readyz:
+    get:
+      responses:
+        '200': {description: Tracker responding}
+        '502': {description: Upstream unavailable}
+  /api/v1/config:
+    get:
+      responses:
+        '200':
+          description: Public settings
+          content:
+            application/json:
+              schema: {$ref: ../config/schema.json}
+  /api/v1/me:
+    get:
+      responses:
+        '200':
+          description: Current viewer
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Viewer'}
+  /api/v1/snapshot:
+    get:
+      responses:
+        '200':
+          description: Current issues and recent updates
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [viewer, issues, activity]
+                properties:
+                  viewer: {$ref: '#/components/schemas/Viewer'}
+                  issues: {type: array, items: {$ref: '#/components/schemas/Issue'}}
+                  activity: {type: array, items: {type: object, required: [id, actor, action, at]}}
+        '502': {description: Upstream unavailable}
+  /api/v1/issues/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/IssueId'}
+    get:
+      responses:
+        '200':
+          description: Issue with current discussion
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Issue'}
+        '404': {description: Unknown issue}
+  /api/v1/issues/{id}/comments:
+    parameters:
+      - {$ref: '#/components/parameters/IssueId'}
+    get:
+      responses:
+        '200':
+          description: Current comments
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Comment'}}
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [content]
+              properties:
+                content: {type: string, minLength: 1, maxLength: 4000}
+      responses:
+        '204': {description: Comment recorded}
+        '400': {description: Invalid content}
+        '403': {description: Write denied}
+        '404': {description: Unknown issue}
+        '502': {description: Delivery uncertain}
+components:
+  parameters:
+    IssueId: {name: id, in: path, required: true, schema: {type: string}}
+  schemas:
+    Viewer:
+      type: object
+      required: [name, canComment]
+      properties:
+        name: {type: string}
+        canComment: {type: boolean}
+    Issue:
+      type: object
+      required: [id, title, status, priority, assignee, epic, blockers, created, updated, comments]
+      properties:
+        id: {type: string}
+        title: {type: string}
+        status: {enum: [open, closed, in_progress, waiting, blocked]}
+        lifecycle: {type: string}
+        phase: {type: string}
+        blockers: {type: array, items: {type: string}}
+        comments: {type: array, items: {$ref: '#/components/schemas/Comment'}}
+    Comment:
+      type: object
+      required: [author, content, at]
+      properties:
+        author: {type: string}
+        content: {type: string}
+        at: {type: string, format: date-time}

@@ -1,5 +1,6 @@
 "use client"
 
+import { useBrowserTree } from "@/lib/browser-tree"
 import {
   Archive,
   ChevronDown,
@@ -372,6 +373,7 @@ export function EpicTree({
                 <TooltipTrigger asChild>
                   <button
                     type="button"
+                    aria-label={allExpanded ? "Collapse all epics" : "Expand all epics"}
                     onClick={(e) => {
                       e.stopPropagation()
                       onSetExpandedEpics(allExpanded ? [] : allEpicIds)
@@ -1213,6 +1215,7 @@ export function EpicRow({
   focusKey,
   groupedRows,
 }: EpicRowProps) {
+  const browserTree = useBrowserTree()
   const isExpanded = expandedEpics.has(epic.id)
   const { closed: closedCount, total: totalCount } = getAggregatedCounts(epic)
   const progress = totalCount > 0 ? (closedCount / totalCount) * 100 : 0
@@ -1360,7 +1363,7 @@ export function EpicRow({
       style={{ marginLeft: depthMargin }}
     >
       <div
-        draggable={isDraggable}
+        draggable={!browserTree && isDraggable}
         className={cn(
           "epic-row-header w-full bg-white/[0.04] hover:bg-white/[0.07] transition-colors select-none",
           isMobile ? "px-2 py-1.5 gap-2 min-h-[44px]" : "px-3 py-2.5 gap-x-3 gap-y-1.5",
@@ -1421,6 +1424,8 @@ export function EpicRow({
           {/* Chevron button - expand/collapse only */}
           <button
             type="button"
+            aria-label={browserTree ? `Toggle ${epic.title}` : undefined}
+            aria-expanded={browserTree ? isExpanded : undefined}
             onClick={(e) => {
               e.stopPropagation()
               onToggle(epic.id)

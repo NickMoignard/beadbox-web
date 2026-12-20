@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "application": {
+    "name": "Beadbox Web",
+    "subtitle": "Issue tracker",
+    "description": "Shared issue tracking for Beads"
+  },
+  "theme": {
+    "defaultMode": "system",
+    "allowModeSwitch": true,
+    "light": {},
+    "dark": {},
+    "radius": 14,
+    "density": "regular",
+    "sidebar": "gradient"
+  },
+  "typography": {},
+  "navigation": {},
+  "features": {
+    "comments": true,
+    "activity": true,
+    "dependencies": true,
+    "agentDashboard": false
+  },
+  "terminology": {
+    "issue": "Issue",
+    "agent": "Agent",
+    "epic": "Epic",
+    "project": "Project"
+  },
+  "metrics": [
+    "in_progress",
+    "blocked",
+    "waiting",
+    "closed"
+  ],
+  "widgets": [
+    "work",
+    "activity",
+    "progress"
+  ],
+  "statuses": {},
+  "priorities": {},
+  "agents": {},
+  "phases": {},
+  "links": {},
+  "refreshSeconds": 5,
+  "defaultFilters": {}
+}

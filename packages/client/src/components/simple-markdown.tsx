@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm"
 
 interface SimpleMarkdownProps {
   content: string
+  blockImages?: boolean
   className?: string
 }
 
@@ -105,12 +106,17 @@ const markdownComponents: Components = {
 export const SimpleMarkdown = memo(function SimpleMarkdown({
   content,
   className = "",
+  blockImages = false,
 }: SimpleMarkdownProps) {
   const processedContent = preprocessContent(content)
 
   return (
     <div className={className}>
-      <ReactMarkdown remarkPlugins={markdownPlugins} components={markdownComponents}>
+      <ReactMarkdown
+        disallowedElements={blockImages ? ["img"] : undefined}
+        remarkPlugins={markdownPlugins}
+        components={markdownComponents}
+      >
         {processedContent}
       </ReactMarkdown>
     </div>

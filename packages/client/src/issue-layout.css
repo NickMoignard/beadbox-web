@@ -1,0 +1,207 @@
+/* Bead table responsive container queries */
+.bead-table-container {
+  container-type: inline-size;
+}
+
+/* beadbox-ekt (GH #84): 3-line clamp with CJK- and token-safe wrapping.
+   Short titles stay 1 line (unchanged row height); long Latin, CJK and mixed
+   titles wrap up to 3 lines with the full title on hover via native title. */
+.bead-title-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.bead-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bead-row-header {
+  display: flex;
+}
+
+.bead-row-id {
+  flex-shrink: 1;
+  min-width: 5rem;
+  overflow: hidden;
+}
+
+.bead-row-id > span[role="button"] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bead-row-title {
+  flex: 1 1 0%;
+  min-width: 12rem;
+  text-align: left;
+}
+
+.bead-row-spacer {
+  display: none;
+}
+
+.bead-row-archive {
+  order: 98;
+}
+
+.bead-row-delete {
+  order: 99;
+}
+
+.bead-row-rig {
+  flex-shrink: 8;
+  min-width: 0;
+  max-width: 5.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bead-row-assignee {
+  flex-shrink: 8;
+  min-width: 1.5rem;
+  max-width: 6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container (max-width: 864px) {
+  .bead-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+  }
+  /* Row 1: Select + size/indicators + ID, then badges right-aligned */
+  .bead-row-id {
+    order: 1;
+    flex-shrink: 0;
+    min-width: 0;
+    overflow: visible;
+  }
+  .bead-row-type { order: 2; margin-left: auto; }
+  .bead-row-status { order: 3; }
+  .bead-row-priority { order: 4; }
+  .bead-row-rig { order: 4; flex-shrink: 0; }
+  /* Use assignee as line break (reset wide max-width so flex-basis: 100% spans the full row) */
+  .bead-row-assignee {
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  /* Row 2: Title (guaranteed readable minimum width) + hover actions */
+  .bead-row-title {
+    order: 6;
+    flex: 1 1 12rem;
+    min-width: min(100%, 12rem);
+  }
+  .bead-row-archive { order: 7; margin-left: auto; }
+  .bead-row-delete { order: 8; }
+  .bead-row-header { display: none; }
+}
+
+/* Epic row responsive container queries (tree and grouped views) */
+.epic-row-card {
+  container-type: inline-size;
+}
+
+.epic-row-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.epic-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.epic-row-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.epic-row-meta {
+  margin-left: auto;
+}
+
+/* Wide cards (>= 820px): keep title and full metadata on one flex line,
+   wrapping long titles in place beside the badges and w-24 progress bar. */
+@container (min-width: 820px) {
+  .epic-row-header {
+    flex-wrap: nowrap;
+    column-gap: 0.5rem;
+  }
+  .epic-row-main {
+    flex: 1 1 0%;
+    min-width: 12rem;
+  }
+}
+
+/* Medium cards (<= 760px): drop fixed w-28 ID and min-w-[90px] count padding
+   so short one-line titles stay on a single row when they fit. */
+@container (max-width: 760px) {
+  .epic-row-header {
+    column-gap: 0.5rem;
+  }
+  .epic-row-id > span {
+    width: auto;
+    min-width: 0;
+  }
+  .epic-row-progress-count {
+    min-width: 0;
+  }
+}
+
+/* Narrow cards (<= 660px, including the natural 1280 split ~526px): hide the
+   w-24 progress bar track while keeping the numeric progress ("1/7 (14%)")
+   visible, so short one-line epic titles stay readable on one 49px row and
+   long epic titles wrap cleanly above the metadata. */
+@container (max-width: 660px) {
+  .epic-row-header {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+    column-gap: 0.375rem;
+  }
+  .epic-row-main {
+    gap: 0.375rem;
+  }
+  .epic-row-meta {
+    column-gap: 0.375rem;
+  }
+  .epic-row-progress {
+    gap: 0;
+  }
+  .epic-row-progress-track {
+    display: none;
+  }
+}
+
+/* Responsive priority pill labels */
+.pill-label-full { display: inline; }
+.pill-label-short { display: none; }
+
+.epic-tree-container {
+  container-type: inline-size;
+}
+
+@container (max-width: 600px) {
+  .pill-label-full { display: none; }
+  .pill-label-short { display: inline; }
+}

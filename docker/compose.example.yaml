@@ -1,0 +1,11 @@
+services:
+  tracker:
+    image: beadbox-web:0.1.0
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      AUTH_MODE: local
+      BEADBOX_CONFIG: /etc/beadbox/config.yaml
+    volumes:
+      - ../config/examples/custom-brand:/etc/beadbox:ro
+    read_only: true
+    tmpfs: [/tmp]

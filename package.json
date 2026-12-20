@@ -13,7 +13,8 @@
     "url": "https://github.com/beadbox/beadbox/issues"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "bff-api"
   ],
   "scripts": {
     "dev": "bun --cwd=packages/client run dev",
@@ -37,7 +38,12 @@
     "server:test": "bun --cwd=packages/server run test",
     "quality:mutation:server": "bun --cwd=packages/server run quality:mutation",
     "quality:regen": "bash scripts/regen-quality-docs.sh",
-    "prepare": "husky"
+    "prepare": "husky",
+    "web:dev": "cd packages/client && ./node_modules/.bin/vite --config web/vite.config.ts",
+    "web:build": "cd packages/client && ./node_modules/.bin/vite build --config web/vite.config.ts",
+    "web:preview": "cd packages/client && ./node_modules/.bin/vite preview --config web/vite.config.ts",
+    "web:check": "cd packages/client && tsc --noEmit -p web",
+    "web:test": "cd packages/client && playwright test --config web/playwright.config.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.13",

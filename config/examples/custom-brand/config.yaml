@@ -1,0 +1,28 @@
+version: 1
+application:
+  name: Harbor
+  subtitle: Engineering
+  logo: assets/harbor.svg
+  favicon: assets/harbor.svg
+theme:
+  defaultMode: light
+  light:
+    primary: "#046754"
+    accent: "#087465"
+    rail: "#12312f"
+  dark:
+    primary: "#79e6c9"
+    accent: "#087465"
+    rail: "#101f22"
+navigation:
+  overview: {label: Engineering overview}
+  agents: {order: 2}
+  issues: {order: 1}
+  timeline: {enabled: false}
+features:
+  agentDashboard: true
+  comments: false
+agents:
+  writer: {displayName: Technical writer, icon: code}
+phases:
+  attention: {label: Needs input, group: waiting}
